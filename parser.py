@@ -24,7 +24,7 @@ async def parse_olx(query: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
 
     cards = soup.find_all("div", {"data-cy": "l-card"})
-    print(f"Знайдено карток: {len(cards)}")
+    print(f"Found cards: {len(cards)}")
 
     for card in cards[:10]:
         try:
@@ -49,7 +49,7 @@ async def parse_olx(query: str) -> list[dict]:
             ad_url = ad_url.split("?")[0]
 
             price_tag = title_block.find("p", {"data-testid": "ad-price"})
-            price = price_tag.text.strip() if price_tag else "Ціна не вказана"
+            price = price_tag.text.strip() if price_tag else "Price not specified"
 
             img_tag = card.find("img")
             image = None
@@ -66,7 +66,7 @@ async def parse_olx(query: str) -> list[dict]:
             })
 
         except Exception as e:
-            print(f"Помилка обробки картки: {e}")
+            print(f"Card processing error: {e}")
             continue
 
     return ads
@@ -85,10 +85,10 @@ async def check_and_notify(bot):
                 continue
 
             text = (
-                f"🔔 <b>Нове оголошення по запиту «{query}»</b>\n\n"
+                f"🔔 <b>New listing for query \"{query}\"</b>\n\n"
                 f"📌 {ad['title']}\n"
                 f"💰 {ad['price']}\n"
-                f"🔗 <a href='{ad['url']}'>Відкрити оголошення</a>"
+                f"🔗 <a href='{ad['url']}'>Open listing</a>"
             )
 
             try:
@@ -114,7 +114,7 @@ if __name__ == "__main__":
 
     async def test():
         results = await parse_olx("ноутбук")
-        print(f"Знайдено: {len(results)} оголошень")
+        print(f"Found: {len(results)} listings")
         for ad in results:
             print(f"  • {ad['title']} — {ad['price']}")
             print(f"    {ad['url']}")
