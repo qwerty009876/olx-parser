@@ -1,31 +1,47 @@
-Тестовий телеграм-бот для парсингу OLX
+OLX Parser Telegram Bot
 
-Функціонал:
-- Можливість додавання декількох пошукових запитів
-- Відправлення нових оголошень кожну хвилину
-- Перегляд своїх пошукових запитів
+A Telegram bot that monitors OLX listings and notifies users whenever new ads matching their search queries are published.
 
+Features
 
-Як запустити?
+- Add multiple search queries
+- Receive notifications about new listings every minute
+- View and manage your active search subscriptions
 
-1. Клонуй репозиторій:
-- git clone https://github.com/qwerty009876/olx-parser.git
-- cd olx-parser
+Getting Started
 
-2. Встанови залежності:
-- pip install -r requirements.txt
+1. Clone the repository
 
-3. Створи файл `.env`:
-- BOT_TOKEN=(твій токен бота)
+```bash
+git clone https://github.com/qwerty009876/olx-parser.git
+cd olx-parser
+```
 
-4. Запусти бота:
-- python bot.py
+2. Install dependencies
 
+```bash
+pip install -r requirements.txt
+```
 
-Структура проекту
-├── bot.py             Точка входу
-├── config.py          Конфігурація
-├── database.py        Робота з базою данних
-├── parser.py          Робота з парсингом сторінки
+3. Create a `.env` file
+
+```env
+BOT_TOKEN=your_bot_token
+```
+
+4. Run the bot
+
+```bash
+python bot.py
+```
+
+Project Structure
+
+```
+├── bot.py             # Entry point
+├── config.py          # Configuration
+├── database.py        # Database operations
+├── parser.py          # OLX page parser
 └── handlers/
-    └── user.py        Хендлери користувача
+    └── user.py        # User command handlers
+```
